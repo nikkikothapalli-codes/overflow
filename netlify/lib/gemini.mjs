@@ -18,7 +18,7 @@ export const CATEGORIES = [
 ];
 
 // Models to try, newest first. Google retires old models, so if one is gone (404) we try the next.
-const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean);
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-3.8-flash'].filter(Boolean);
 
 export async function gemini({ prompt, image, schema }) {
   const key = process.env.GEMINI_API_KEY;
