@@ -3,10 +3,9 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { ORGS, MY_ORG } from './data.js';
 
-const dark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-const TILES = (isDark) =>
-  `https://{s}.basemaps.cartocdn.com/${isDark ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`;
-const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+// OpenStreetMap's standard tiles (free, no key; attribution required).
+const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -34,13 +33,10 @@ export default function OrgMap({ hits = [] }) {
   useEffect(() => {
     const me = ORGS[MY_ORG];
     const m = L.map(box.current, { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([me.lat, me.lng], 12);
-    const tiles = L.tileLayer(TILES(dark()), { attribution: ATTR, maxZoom: 19, subdomains: 'abcd' }).addTo(m);
+    L.tileLayer(TILES, { attribution: ATTR, maxZoom: 19 }).addTo(m);
     layer.current = L.layerGroup().addTo(m);
     map.current = m;
 
-    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
-    const onTheme = () => tiles.setUrl(TILES(mq.matches));
-    mq?.addEventListener?.('change', onTheme);
 
     // Keeps the map sized right when its tab is hidden and shown again.
     const ro = new ResizeObserver(() => m.invalidateSize());
@@ -48,7 +44,6 @@ export default function OrgMap({ hits = [] }) {
 
     return () => {
       ro.disconnect();
-      mq?.removeEventListener?.('change', onTheme);
       m.remove();
     };
   }, []);

@@ -208,7 +208,7 @@ src/
 
 ## Credits
 
-- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, tiles by [CARTO](https://carto.com/attributions)
+- Map data and tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Sample photos by [Amanda Vick](https://unsplash.com/photos/zw_oaDbfzyE), [Nico Smit](https://unsplash.com/photos/MrQs5dCGyno) and [Šárka Hyková](https://unsplash.com/photos/TgVsbTe_-Bk) on Unsplash
 
 *The nonprofits and needs in the demo are sample data placed around Austin, TX.*

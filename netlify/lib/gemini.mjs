@@ -34,25 +34,33 @@ export async function gemini({ prompt, image, schema }) {
 
   let lastError = '';
   for (const model of [...new Set(MODELS)]) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body,
-    });
-    if (res.status === 404) {
-      lastError = `Model ${model} is not available.`;
-      continue; // retired or unknown model: try the next one
+    // Up to 2 tries per model: a busy model (503/429) often answers a second later.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body,
+      });
+      if (res.status === 404) {
+        lastError = `Model ${model} is not available.`;
+        break; // retired or unknown model: try the next one
+      }
+      if (res.status === 503 || res.status === 429) {
+        lastError = `Model ${model} is busy right now.`;
+        if (attempt === 0) await new Promise((r) => setTimeout(r, 1500));
+        continue;
+      }
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(`Gemini error ${res.status}: ${text.slice(0, 300)}`);
+      }
+      const data = await res.json();
+      const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+      if (!text) throw new Error('Gemini returned an empty answer. Try another photo.');
+      return JSON.parse(text);
     }
-    if (!res.ok) {
-      const text = await res.text();
-      throw new Error(`Gemini error ${res.status}: ${text.slice(0, 300)}`);
-    }
-    const data = await res.json();
-    const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
-    if (!text) throw new Error('Gemini returned an empty answer. Try another photo.');
-    return JSON.parse(text);
   }
-  throw new Error(`No Gemini model worked. ${lastError} Set GEMINI_MODEL in Netlify to a current model name.`);
+  throw new Error(`The AI is busy or unavailable right now. ${lastError} Try again in a minute.`);
 }
 
 export function json(body, status = 200) {
