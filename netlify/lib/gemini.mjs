@@ -17,40 +17,42 @@ export const CATEGORIES = [
   'Other',
 ];
 
+// Models to try, newest first. Google retires old models, so if one is gone (404) we try the next.
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean);
+
 export async function gemini({ prompt, image, schema }) {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error('GEMINI_API_KEY is not set. Add it in Netlify: Site configuration > Environment variables.');
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  if (!key) throw new Error('GEMINI_API_KEY is not set. Add it in Netlify: Project configuration > Environment variables.');
 
   const parts = [];
   if (image) parts.push({ inlineData: { mimeType: image.mimeType, data: image.data } });
   parts.push({ text: prompt });
+  const body = JSON.stringify({
+    contents: [{ role: 'user', parts }],
+    generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema },
+  });
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-    {
+  let lastError = '';
+  for (const model of [...new Set(MODELS)]) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts }],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: 'application/json',
-          responseSchema: schema,
-        },
-      }),
+      body,
+    });
+    if (res.status === 404) {
+      lastError = `Model ${model} is not available.`;
+      continue; // retired or unknown model: try the next one
     }
-  );
-
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Gemini error ${res.status}: ${body.slice(0, 300)}`);
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`Gemini error ${res.status}: ${text.slice(0, 300)}`);
+    }
+    const data = await res.json();
+    const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+    if (!text) throw new Error('Gemini returned an empty answer. Try another photo.');
+    return JSON.parse(text);
   }
-
-  const data = await res.json();
-  const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
-  if (!text) throw new Error('Gemini returned an empty answer. Try another photo.');
-  return JSON.parse(text);
+  throw new Error(`No Gemini model worked. ${lastError} Set GEMINI_MODEL in Netlify to a current model name.`);
 }
 
 export function json(body, status = 200) {

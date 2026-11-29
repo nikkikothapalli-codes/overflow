@@ -5,7 +5,7 @@ import { ORGS, MY_ORG } from './data.js';
 
 const dark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches;
 const TILES = (isDark) =>
-  `https://{s}.basemaps.cartocdn.com/${isDark ? 'dark_all' : 'rastertile/voyager'}/{z}/{x}/{y}{r}.png`;
+  `https://{s}.basemaps.cartocdn.com/${isDark ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`;
 const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
