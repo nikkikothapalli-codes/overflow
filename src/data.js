@@ -1,41 +1,60 @@
 // Sample nonprofits, needs and photos for the demo.
-// a = direction on the map (degrees), d = miles from you.
+// Sample nonprofits placed around Austin, TX. Distances are computed from you (Harbor House).
 export const MY_ORG = 'harbor';
+export const CITY = 'Austin, TX';
 
 export const ORGS = {
-  harbor: { n: 'Harbor House Shelter', t: 'Family shelter', a: 0, d: 0, needs: [] },
+  harbor: { n: 'Harbor House Shelter', t: 'Family shelter', lat: 30.2626, lng: -97.7195, needs: [] },
   newroots: {
-    n: 'New Roots Refugee Center', s: 'New Roots', t: 'Refugee resettlement', a: -40, d: 3.8,
+    n: 'New Roots Refugee Center', s: 'New Roots', t: 'Refugee resettlement', lat: 30.329, lng: -97.699,
     needs: ['coats for adults, nobody has winter clothes yet (14 families arriving next week)', 'diapers sizes 4-6 for toddlers', 'pots, pans and kitchen basics'],
   },
   northgate: {
-    n: 'Northgate Youth Hub', s: 'Northgate', t: 'Teen drop-in center', a: 205, d: 2.9,
+    n: 'Northgate Youth Hub', s: 'Northgate', t: 'Teen drop-in center', lat: 30.224, lng: -97.77,
     needs: ['warm stuff for teens', 'hygiene kits', 'backpacks and school supplies'],
   },
   riverbend: {
-    n: 'Riverbend Senior Center', s: 'Riverbend', t: 'Senior services', a: 120, d: 1.7,
+    n: 'Riverbend Senior Center', s: 'Riverbend', t: 'Senior services', lat: 30.242, lng: -97.7,
     needs: ['larger-size coats and scarves for our winter warmth closet', 'canned goods for 70 weekly grocery boxes for homebound seniors', 'large-print books'],
   },
   eastside: {
-    n: 'Eastside Neighbors Pantry', s: 'Eastside Pantry', t: 'Food pantry', a: 15, d: 2.4,
+    n: 'Eastside Neighbors Pantry', s: 'Eastside Pantry', t: 'Food pantry', lat: 30.283, lng: -97.706,
     needs: ['canned vegetables, any kind (shelves at 30%)', 'rice, beans, peanut butter', 'reusable grocery bags'],
   },
   kitchen: {
-    n: 'Westfield Community Kitchen', s: 'Westfield Kitchen', t: 'Daily hot meals', a: 165, d: 1.2,
+    n: 'Westfield Community Kitchen', s: 'Westfield Kitchen', t: 'Daily hot meals', lat: 30.268, lng: -97.743,
     needs: ['bread and fresh food we can use the same day (220 meals a day)', 'to-go containers'],
   },
   littlesteps: {
-    n: 'Little Steps Family Center', s: 'Little Steps', t: 'Early childhood', a: 260, d: 4.3,
+    n: 'Little Steps Family Center', s: 'Little Steps', t: 'Early childhood', lat: 30.295, lng: -97.766,
     needs: ['URGENT: size 1 diapers and infant formula, 9 newborns enrolled', 'board books', 'baby wipes'],
   },
   rescue: {
-    n: 'Second Wind Animal Rescue', s: 'Second Wind', t: 'Animal rescue', a: 70, d: 4.6,
+    n: 'Second Wind Animal Rescue', s: 'Second Wind', t: 'Animal rescue', lat: 30.308, lng: -97.748,
     needs: ['old towels and blankets, any condition', 'dog and cat food', 'newspaper'],
   },
   library: {
-    n: 'Oak Park Literacy Project', s: 'Oak Park', t: 'Adult literacy', a: 310, d: 3.2,
+    n: 'Oak Park Literacy Project', s: 'Oak Park', t: 'Adult literacy', lat: 30.239, lng: -97.795,
     needs: ["children's and adult books", 'notebooks and pens'],
   },
+};
+
+// Straight-line distance in miles.
+function miles(a, b) {
+  const R = 3958.8, rad = (x) => (x * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+for (const o of Object.values(ORGS)) o.d = Math.round(miles(ORGS[MY_ORG], o) * 10) / 10;
+
+// Free photos from Unsplash (Unsplash License). If one fails to load, the drawn version is shown instead.
+// Credits are in public/samples/CREDITS.md.
+const unsplash = (id) => `https://images.unsplash.com/${id}?w=900&q=70&auto=format&fit=crop`;
+export const PHOTOS = {
+  coats: unsplash('photo-1551232864-3f0890e580d9'), // Amanda Vick
+  food: unsplash('photo-1607977027972-e2aae2b5b1e0'), // Nico Smit
+  baby: unsplash('photo-1695998575453-f155392a95ba'), // Šárka Hyková
 };
 
 export const orgsForAI = () =>

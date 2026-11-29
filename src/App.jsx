@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ORGS, SAMPLES, ART, DEFAULT_NEEDS, INCOMING, orgsForAI, ruleTag } from './data.js';
+import { ORGS, SAMPLES, ART, PHOTOS, CITY, DEFAULT_NEEDS, INCOMING, orgsForAI, ruleTag } from './data.js';
 import { scanPhoto, findMatches, tagNeed, fileToJpeg } from './api.js';
-import Radar from './Radar.jsx';
+import OrgMap from './OrgMap.jsx';
 
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -35,6 +35,16 @@ const FLAG_TEXT = {
   safety_check: 'Needs a safety check before giving',
 };
 const STEPS = ['Spotting items', 'Counting and reading sizes', 'Checking dates and condition', 'Matching to nearby needs'];
+
+// Shows the real sample photo, or the drawn version if the photo file is missing.
+function SamplePic({ k }) {
+  const [ok, setOk] = useState(true);
+  return ok ? (
+    <img className="photo" src={PHOTOS[k]} alt={SAMPLES[k].label} onError={() => setOk(false)} />
+  ) : (
+    <span className="art" dangerouslySetInnerHTML={{ __html: ART[k] }} />
+  );
+}
 
 // Converts the AI's item format into the one the UI uses.
 const toItem = (i) => ({
@@ -178,7 +188,7 @@ function Give({ bump }) {
             <div className="samples">
               {Object.keys(SAMPLES).map((k) => (
                 <button key={k} className="sample" onClick={() => pickSample(k)}>
-                  <span className="art" dangerouslySetInnerHTML={{ __html: ART[k] }} />
+                  <SamplePic k={k} />
                   <span className="lab">{SAMPLES[k].label}</span>
                 </button>
               ))}
@@ -196,7 +206,7 @@ function Give({ bump }) {
             <h2>Reading your photo</h2>
             <p className="sub">{s.label}</p>
             <div className="scan">
-              {s.preview ? <img src={s.preview} alt="Your photo" /> : <span className="art" dangerouslySetInnerHTML={{ __html: ART[s.art] }} />}
+              {s.preview ? <img className="photo" src={s.preview} alt="Your photo" /> : <SamplePic k={s.art} />}
               <div className="beam" />
             </div>
             <ul className="steps">
@@ -249,9 +259,9 @@ function Give({ bump }) {
       <div className="card">
         <h2>Who needs it nearby</h2>
         <p className="sub">
-          {s.step === 'done' ? `${s.matches.length} nonprofit${s.matches.length === 1 ? '' : 's'} matched, best fit first.` : 'Nonprofits within 5 miles that share their needs on Overflow.'}
+          {s.step === 'done' ? `${s.matches.length} nonprofit${s.matches.length === 1 ? '' : 's'} matched, best fit first.` : `Nonprofits within 5 miles in ${CITY} that share their needs on Overflow. Tap a pin to see what they need.`}
         </p>
-        <Radar hits={hits} />
+        <OrgMap hits={hits} />
         {s.step !== 'done' ? (
           <p className="empty">{s.step === 'scan' ? 'Finding matches…' : 'Scan a photo to see who could use it.'}</p>
         ) : (
