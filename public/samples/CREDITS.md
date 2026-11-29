@@ -1,7 +1,7 @@
 # Sample photo credits
 
-All free under the Unsplash License.
+All free to use (Pexels License / Unsplash License).
 
-- Coats: Photo by Amanda Vick on Unsplash — https://unsplash.com/photos/zw_oaDbfzyE
-- Food: Photo by Nico Smit on Unsplash — https://unsplash.com/photos/MrQs5dCGyno
+- Clothing: Photo by RDNE Stock project on Pexels — https://www.pexels.com/photo/8581019/
+- Food: Photo by Joel Muniz on Unsplash — https://unsplash.com/photos/3k3l2brxmwQ
 - Diapers: Photo by Šárka Hyková on Unsplash — https://unsplash.com/photos/TgVsbTe_-Bk

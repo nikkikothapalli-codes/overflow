@@ -48,13 +48,13 @@ function miles(a, b) {
 }
 for (const o of Object.values(ORGS)) o.d = Math.round(miles(ORGS[MY_ORG], o) * 10) / 10;
 
-// Free photos from Unsplash (Unsplash License). If one fails to load, the drawn version is shown instead.
+// Free photos from Unsplash and Pexels. If one fails to load, the drawn version is shown instead.
 // Credits are in public/samples/CREDITS.md.
 const unsplash = (id) => `https://images.unsplash.com/${id}?w=900&q=70&auto=format&fit=crop`;
 export const PHOTOS = {
-  coats: unsplash('photo-1551232864-3f0890e580d9'), // Amanda Vick
-  food: unsplash('photo-1607977027972-e2aae2b5b1e0'), // Nico Smit
-  baby: unsplash('photo-1695998575453-f155392a95ba'), // Šárka Hyková
+  coats: 'https://images.pexels.com/photos/8581019/pexels-photo-8581019.jpeg?auto=compress&w=900', // RDNE Stock project, Pexels
+  food: unsplash('photo-1599059813005-11265ba4b4ce'), // Joel Muniz, Unsplash
+  baby: unsplash('photo-1695998575453-f155392a95ba'), // Šárka Hyková, Unsplash
 };
 
 export const orgsForAI = () =>
@@ -120,7 +120,7 @@ export const ART = {
 
 export const SAMPLES = {
   coats: {
-    label: 'Coat drive leftovers',
+    label: 'Clothing drive leftovers',
     items: [
       { name: 'Adult winter coats', meta: 'Sizes M–XXL · good condition', q: 112, u: '' },
       { name: 'Youth winter coats', meta: 'Sizes 8–14 · like new', q: 38, u: '' },
@@ -135,7 +135,7 @@ export const SAMPLES = {
     left: '22 adult coats are held for the next match. The 9 damaged coats go to Second Wind Animal Rescue, which takes worn fabric for bedding.',
   },
   food: {
-    label: 'Thanksgiving food surplus',
+    label: 'Food drive surplus',
     items: [
       { name: 'Fresh dinner rolls', meta: 'Baked yesterday', q: 18, u: ' dozen', f: ['hot', 'Use within 2 days · matched first'] },
       { name: 'Canned corn', meta: '15 oz · best by Aug 2028', q: 240, u: '' },

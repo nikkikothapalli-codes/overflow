@@ -175,7 +175,7 @@ Get a free Gemini key at https://aistudio.google.com/apikey. The three sample ph
 
 ## Sample photos
 
-The three demo buttons use free Unsplash photos (links in `src/data.js`, credits in `public/samples/CREDITS.md`). They come with pre-made results so the demo always works. Upload your own photo to see the live Gemini scan.
+The three demo buttons use free Unsplash and Pexels photos (links in `src/data.js`, credits in `public/samples/CREDITS.md`). They come with pre-made results so the demo always works. Upload your own photo to see the live Gemini scan.
 
 ## Deploy
 
@@ -209,6 +209,6 @@ src/
 ## Credits
 
 - Map data and tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
-- Sample photos by [Amanda Vick](https://unsplash.com/photos/zw_oaDbfzyE), [Nico Smit](https://unsplash.com/photos/MrQs5dCGyno) and [Šárka Hyková](https://unsplash.com/photos/TgVsbTe_-Bk) on Unsplash
+- Sample photos by [RDNE Stock project](https://www.pexels.com/photo/8581019/) on Pexels, and [Joel Muniz](https://unsplash.com/photos/3k3l2brxmwQ) and [Šárka Hyková](https://unsplash.com/photos/TgVsbTe_-Bk) on Unsplash
 
 *The nonprofits and needs in the demo are sample data placed around Austin, TX.*
