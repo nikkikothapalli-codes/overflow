@@ -7,6 +7,7 @@
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
 ![Netlify Functions](https://img.shields.io/badge/Netlify-Functions-00C7B7?logo=netlify&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-map-199900?logo=leaflet&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Google-Gemini-8E75B2?logo=googlegemini&logoColor=white)
 
 </p>
@@ -44,7 +45,7 @@ flowchart LR
         UI["App.jsx<br/>Give · Needs · Offers"]
         Resize["api.js<br/>resize photo to ≤1024px JPEG"]
         Store[("localStorage<br/>needs · offers · impact")]
-        Radar["Radar.jsx<br/>map of nearby orgs"]
+        Map["OrgMap.jsx<br/>Leaflet + OpenStreetMap"]
     end
 
     subgraph Netlify["☁️ Netlify Functions (server)"]
@@ -60,7 +61,7 @@ flowchart LR
     UI --> Match
     UI --> Tag
     UI <--> Store
-    UI --> Radar
+    UI --> Map
     Scan --> Lib
     Match --> Lib
     Tag --> Lib
@@ -172,6 +173,10 @@ netlify dev                     # http://localhost:8888 with functions running
 
 Get a free Gemini key at https://aistudio.google.com/apikey. The three sample photos use pre-made results, so the demo works even without a key. Uploaded photos use live AI.
 
+## Sample photos
+
+The three demo buttons use free Unsplash photos (links in `src/data.js`, credits in `public/samples/CREDITS.md`). They come with pre-made results so the demo always works. Upload your own photo to see the live Gemini scan.
+
 ## Deploy
 
 1. Push this repo to GitHub.
@@ -188,8 +193,8 @@ netlify/
   lib/gemini.mjs        shared Gemini helper + categories
 src/
   App.jsx               Give surplus, Our needs, Incoming offers
-  Radar.jsx             map of nearby nonprofits
-  data.js               sample orgs, needs and photos
+  OrgMap.jsx            real street map of nearby nonprofits (Leaflet)
+  data.js               sample orgs (Austin coordinates), needs and sample results
   api.js                API calls + photo resizing
   styles.css
 ```
@@ -201,4 +206,9 @@ src/
 - Need predictions that warn a pantry before its shelves run low
 - Impact reports exported as a PDF for grant applications
 
-*The nonprofits and needs in the demo are sample data.*
+## Credits
+
+- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, tiles by [CARTO](https://carto.com/attributions)
+- Sample photos by [Amanda Vick](https://unsplash.com/photos/zw_oaDbfzyE), [Nico Smit](https://unsplash.com/photos/MrQs5dCGyno) and [Šárka Hyková](https://unsplash.com/photos/TgVsbTe_-Bk) on Unsplash
+
+*The nonprofits and needs in the demo are sample data placed around Austin, TX.*
